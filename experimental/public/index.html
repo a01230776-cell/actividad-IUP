@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Evently — Snippet 2: Event Calculator. Calcula el costo estimado de tu evento y guarda tus simulaciones."
+    />
+    <title>Event Calculator — Evently</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/main.css" />
+  </head>
+<body><header class="site-header"><div class="container nav-bar"><span class="brand__name">Evently</span><span>Event Calculator · v1.0</span></div></header>
+<main class="container"><section class="page-hero"><span class="eyebrow">Experimento individual · Product Performance</span><h1 class="page-hero__title">Event Calculator</h1><p>Camila Betancourt Rico · A01230776</p></section>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="welcome" class="panel-box"><h2>Antes de comenzar</h2><p>Realiza cinco tareas de planificación sin ayuda de otras personas, IA ni calculadoras externas. Usa únicamente esta calculadora. Reserva unos 15 minutos; dedica aproximadamente dos minutos por tarea a explorar, contrastar y revisar tus resultados. No hay límite obligatorio ni esperas artificiales.</p><p>En cada tarea captura al menos tres escenarios distintos con el botón «Registrar escenario», revisa el desglose y escribe tus respuestas en MXN sin separadores de miles. Puedes enviar una respuesta revisada antes de continuar. No recibirás correcciones hasta finalizar.</p><h3>Aviso de captura de datos</h3><p>Con tu consentimiento se guardarán en Supabase un identificador aleatorio, versión, fechas, valores de cálculo, escenarios, respuestas, intentos, exactitud, tiempos y declaración de asistencia. No pedimos nombre ni correo. Se conservarán también los resultados incorrectos y las sesiones incompletas. Camila analizará estos datos para su actividad académica; el proveedor de alojamiento puede conservar registros técnicos propios.</p><p>Puedes retirarte con «Terminar sesión incompleta». Cerrar la pestaña conserva lo ya recibido; no puede garantizarse el envío de cambios sin conexión. Una cookie de sesión permite retomar en este navegador durante 24 horas. No escribas información personal.</p><label class="field-label" for="access">Código de participación proporcionado por Camila</label><input id="access" class="field-input" type="password" autocomplete="off"><p><label><input id="consent" type="checkbox"> He leído el aviso y acepto voluntariamente la captura para este experimento.</label></p><button id="start" class="btn btn--primary">Aceptar y comenzar</button></section>
+<section id="study" hidden><p id="session" class="session-pill"></p><section class="panel-box"><h2 id="task-title" tabindex="-1"></h2><p id="task-prompt"></p><ol id="task-steps"></ol><p>Explora cada escenario y verifica los cuatro parámetros, el total, el promedio y el desglose. Registra al menos tres configuraciones diferentes antes de responder.</p></section>
+        <section class="module-card" id="modulo-calculator" aria-labelledby="calculator-heading">
+          <div class="module-card__header">
+            <div>
+              <span class="module-card__tag">Simulador de inversión</span>
+              <h2 class="module-card__title" id="calculator-heading">Cálculo de costos estimados</h2>
+              <p class="module-card__subtitle">
+                Ajusta los valores y observa al instante el costo total y el promedio por invitado.
+              </p>
+            </div>
+            <span class="module-card__owner">Camila Betancourt Rico</span>
+          </div>
+
+          <div class="module-grid">
+            <div class="panel-box">
+              <h3 class="panel-box__title">Parámetros del evento</h3>
+
+              <div class="field-group">
+                <label class="field-label" for="ec-guests">Número de invitados</label>
+                <input
+                  type="number"
+                  id="ec-guests"
+                  class="field-input"
+                  min="0"
+                  step="1"
+                  placeholder="Ej. 50"
+                />
+                <div class="preset-row" id="ec-guest-presets" aria-label="Escenarios rápidos de invitados">
+                  <button type="button" class="preset-chip" data-guests="20">20 invitados</button>
+                  <button type="button" class="preset-chip" data-guests="50">50 invitados</button>
+                  <button type="button" class="preset-chip" data-guests="100">100 invitados</button>
+                </div>
+                <p class="field-error" id="ec-guests-error" role="alert"></p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ec-food">Costo de comida por persona (MXN)</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">$</span>
+                  <input
+                    type="number"
+                    id="ec-food"
+                    class="field-input field-input--prefixed"
+                    min="0"
+                    step="any"
+                    placeholder="Ej. 200"
+                  />
+                </div>
+                <p class="field-error" id="ec-food-error" role="alert"></p>
+              </div>
+
+              <div class="field-row" style="margin-top: 1rem;">
+                <div class="field-group">
+                  <label class="field-label" for="ec-decor">Costo de decoración (MXN)</label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">$</span>
+                    <input
+                      type="number"
+                      id="ec-decor"
+                      class="field-input field-input--prefixed"
+                      min="0"
+                      step="any"
+                      placeholder="Ej. 3000"
+                    />
+                  </div>
+                  <p class="field-error" id="ec-decor-error" role="alert"></p>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="ec-venue">Costo del lugar (MXN)</label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">$</span>
+                    <input
+                      type="number"
+                      id="ec-venue"
+                      class="field-input field-input--prefixed"
+                      min="0"
+                      step="any"
+                      placeholder="Ej. 2000"
+                    />
+                  </div>
+                  <p class="field-error" id="ec-venue-error" role="alert"></p>
+                </div>
+              </div>
+
+              <p class="field-error" id="ec-global-error" role="alert"></p>
+            </div>
+
+            <div>
+              <div class="calculator-hero">
+                <span class="calculator-hero__label">Costo total estimado</span>
+                <div class="calculator-hero__total" id="ec-total-cost">$0.00</div>
+                <p class="calculator-hero__sub" id="ec-per-guest">$0.00 por invitado</p>
+              </div>
+
+              <div class="panel-box">
+                <h3 class="panel-box__title">Desglose de costos</h3>
+
+                <div class="breakdown-list">
+                  <div class="breakdown-item">
+                    <div class="breakdown-item__top">
+                      <span>Alimentos (invitados × comida)</span>
+                      <span class="breakdown-item__meta">
+                        <strong id="ec-food-subtotal">$0.00</strong>
+                        <span class="breakdown-item__pct" id="ec-food-pct">0%</span>
+                      </span>
+                    </div>
+                    <div class="breakdown-bar">
+                      <div class="breakdown-bar__fill breakdown-bar__fill--food" id="ec-bar-food"></div>
+                    </div>
+                  </div>
+
+                  <div class="breakdown-item">
+                    <div class="breakdown-item__top">
+                      <span>Decoración</span>
+                      <span class="breakdown-item__meta">
+                        <strong id="ec-decor-subtotal">$0.00</strong>
+                        <span class="breakdown-item__pct" id="ec-decor-pct">0%</span>
+                      </span>
+                    </div>
+                    <div class="breakdown-bar">
+                      <div class="breakdown-bar__fill breakdown-bar__fill--decor" id="ec-bar-decor"></div>
+                    </div>
+                  </div>
+
+                  <div class="breakdown-item">
+                    <div class="breakdown-item__top">
+                      <span>Lugar / Renta</span>
+                      <span class="breakdown-item__meta">
+                        <strong id="ec-venue-subtotal">$0.00</strong>
+                        <span class="breakdown-item__pct" id="ec-venue-pct">0%</span>
+                      </span>
+                    </div>
+                    <div class="breakdown-bar">
+                      <div class="breakdown-bar__fill breakdown-bar__fill--venue" id="ec-bar-venue"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="calculator-actions">
+                  
+                  <button type="button" class="btn btn--ghost btn--sm" id="ec-reset-btn">
+                    Reiniciar valores
+                  </button>
+                </div>
+                <p class="inline-feedback" id="ec-feedback" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </section><section class="panel-box"><button id="capture" class="btn btn--outline">Registrar escenario actual</button><ol id="captures"></ol><form id="answers"><div id="answer-fields"></div><button class="btn btn--primary">Guardar respuesta / intento</button></form><p id="saved"></p><button id="next" class="btn btn--outline">Continuar a la siguiente tarea</button></section><p><label><input id="assistance" type="checkbox"> Recibí asistencia durante esta sesión (se registra permanentemente).</label></p><button id="abandon" class="btn btn--ghost">Terminar sesión incompleta</button></section>
+<section id="result" class="panel-box" hidden><h2>Reporte individual</h2><div id="individual"></div><button id="new" class="btn btn--outline">Preparar otra sesión</button></section></main><footer class="site-footer"><div class="container">Evently · Experimento v1.0 · Camila Betancourt Rico · A01230776</div></footer>
+<script defer src="/utils.js"></script><script defer src="/eventCalculator.js"></script><script type="module" src="/study.js"></script></body></html>
