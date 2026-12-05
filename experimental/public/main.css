@@ -2241,4 +2241,336 @@ select:focus-visible {
   }
 }
 
-[hidden]{display:none!important} #status{white-space:pre-wrap} #study>.panel-box{margin:1.5rem 0} #answer-fields label{margin-top:1rem} button{margin:0.3rem} #session{overflow-wrap:anywhere;max-width:100%} table{border-collapse:collapse;width:100%;font-size:.85rem} td,th{padding:.6rem;text-align:left;border-bottom:1px solid var(--border-subtle)} .table-scroll{overflow:auto} input[type=checkbox]{accent-color:var(--color-terracotta)}
+[hidden] {
+  display: none !important;
+}
+
+.study-shell {
+  padding-bottom: 4rem;
+}
+
+.study-hero {
+  padding-bottom: 1.25rem;
+}
+
+.status-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: var(--color-ivory-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+#status {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-charcoal-soft);
+  white-space: pre-wrap;
+}
+
+#status.is-error {
+  color: var(--color-danger);
+  font-weight: 500;
+}
+
+.welcome-card {
+  max-width: 760px;
+}
+
+.welcome-card__head {
+  margin-bottom: 1.25rem;
+}
+
+.notice-box {
+  background-color: var(--color-ivory);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--color-terracotta);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.25rem;
+}
+
+.notice-box__title {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-terracotta-dark);
+  margin-bottom: 0.35rem;
+}
+
+.notice-box__text {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-charcoal-soft);
+}
+
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+  color: var(--color-charcoal);
+  cursor: pointer;
+}
+
+.consent-check input[type='checkbox'] {
+  margin-top: 0.25rem;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-terracotta);
+  flex-shrink: 0;
+}
+
+.consent-check--subtle {
+  font-size: 0.84rem;
+  color: var(--color-charcoal-soft);
+}
+
+.welcome-card__actions {
+  margin-top: 1.35rem;
+}
+
+.study-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.study-topbar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sync-pill {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.progress-step-label {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+}
+
+.progress-steps {
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.progress-step {
+  font-size: 0.76rem;
+  color: var(--color-muted);
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-ivory-soft);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-step.is-current {
+  border-color: var(--color-terracotta);
+  color: var(--color-charcoal);
+  font-weight: 600;
+  background-color: var(--color-terracotta-soft);
+}
+
+.progress-step.is-done {
+  background-color: var(--color-success-bg);
+  border-color: transparent;
+  color: var(--color-success);
+}
+
+.task-card {
+  margin-bottom: 1.5rem;
+}
+
+.task-card__title {
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  margin-bottom: 0.6rem;
+}
+
+.task-card__prompt {
+  margin: 0 0 0.85rem;
+  font-size: 0.96rem;
+  color: var(--color-charcoal-soft);
+}
+
+.task-card__steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--color-charcoal);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.decision-card {
+  margin-top: 1.5rem;
+  background-color: var(--color-ivory-soft);
+}
+
+.decision-card__head {
+  margin-bottom: 1.1rem;
+}
+
+.decision-card__title {
+  font-size: 1.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.decision-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.decision-question {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.choice-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.choice-fieldset legend {
+  margin-bottom: 0.5rem;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.65rem;
+}
+
+.choice-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--color-white);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.choice-card:hover {
+  border-color: var(--color-terracotta);
+}
+
+.choice-card:has(input:checked) {
+  border-color: var(--color-terracotta);
+  background-color: var(--color-terracotta-soft);
+  font-weight: 500;
+}
+
+.choice-card input[type='radio'] {
+  margin-top: 0.2rem;
+  accent-color: var(--color-terracotta);
+  flex-shrink: 0;
+}
+
+.decision-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.study-footer-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.result-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.report-meta {
+  font-size: 0.88rem;
+  color: var(--color-charcoal-soft);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-block: 1rem;
+}
+
+#session {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.84rem;
+}
+
+td,
+th {
+  padding: 0.65rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+th {
+  font-weight: 600;
+  color: var(--color-charcoal-soft);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 680px) {
+  .progress-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .decision-actions .btn {
+    width: 100%;
+  }
+}

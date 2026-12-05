@@ -1,14 +1,13 @@
 /**
  * Snippet 2 — Event Calculator
- * Responsable: Integrante 2
+ * Responsable: Camila Betancourt Rico
  * Objetivo: Calcular el costo aproximado de organizar un evento.
  *
  * Módulo independiente con lógica pura exportable + controlador de interfaz
- * sin persistencia local (captura por API).
+ * sin persistencia local (captura automática por API).
  */
 (function (root) {
   'use strict';
-
 
   /**
    * Calcula el costo total estimado del evento.
@@ -54,15 +53,16 @@
       porcentajes: {
         comida: total > 0 ? (subtotalComida / total) * 100 : 0,
         decoracion: total > 0 ? (cDecoracion / total) * 100 : 0,
-        lugar: total > 0 ? (cLugar / total) * 100 : 0,
-      },
+        lugar: total > 0 ? (cLugar / total) * 100 : 0
+      }
     };
   }
 
   /**
    * Inicializa la interfaz independiente del Event Calculator.
    * @param {object} [options]
-   * @param {function} [options.onChange] - Callback al actualizar el cálculo.
+   * @param {boolean} [options.startEmpty=false] - Iniciar con campos en blanco listos para capturar.
+   * @param {function} [options.onChange] - Callback (desglose, meta) al actualizar el cálculo.
    * @param {function} [options.onApplyToBudget] - Acción opcional para enviar el total al Budget Planner.
    */
   function init(options = {}) {
@@ -103,18 +103,16 @@
 
     if (!guestsInput || !foodInput || !decorInput || !venueInput) return null;
 
-    let state = ({
-      invitados: 50,
-      comida: 200,
-      decoracion: 3000,
-      lugar: 2000,
-    });
+    const startEmpty = Boolean(options.startEmpty);
+    let state = startEmpty
+      ? { invitados: '', comida: '', decoracion: '', lugar: '' }
+      : { invitados: 50, comida: 200, decoracion: 3000, lugar: 2000 };
 
     function syncInputs() {
-      guestsInput.value = state.invitados === '' ? '' : String(state.invitados);
-      foodInput.value = state.comida === '' ? '' : String(state.comida);
-      decorInput.value = state.decoracion === '' ? '' : String(state.decoracion);
-      venueInput.value = state.lugar === '' ? '' : String(state.lugar);
+      guestsInput.value = state.invitados === '' || state.invitados === null ? '' : String(state.invitados);
+      foodInput.value = state.comida === '' || state.comida === null ? '' : String(state.comida);
+      decorInput.value = state.decoracion === '' || state.decoracion === null ? '' : String(state.decoracion);
+      venueInput.value = state.lugar === '' || state.lugar === null ? '' : String(state.lugar);
       updatePresetHighlight();
     }
 
@@ -132,7 +130,7 @@
         [guestsInput, guestsError],
         [foodInput, foodError],
         [decorInput, decorError],
-        [venueInput, venueError],
+        [venueInput, venueError]
       ].forEach(([input, errEl]) => {
         input.classList.remove('is-invalid');
         if (errEl) errEl.textContent = '';
@@ -140,36 +138,36 @@
       if (globalError) globalError.textContent = '';
     }
 
-    function validateAll() {
+    function validateAll(requireAll = false) {
       const checks = {
         invitados: Utils.validateNumberInput(guestsInput.value, {
           label: 'El número de invitados',
           allowZero: true,
           integerOnly: true,
-          required: true,
+          required: requireAll
         }),
         comida: Utils.validateNumberInput(foodInput.value, {
           label: 'El costo de comida por persona',
           allowZero: true,
-          required: true,
+          required: requireAll
         }),
         decoracion: Utils.validateNumberInput(decorInput.value, {
           label: 'El costo de decoración',
           allowZero: true,
-          required: true,
+          required: requireAll
         }),
         lugar: Utils.validateNumberInput(venueInput.value, {
           label: 'El costo del lugar',
           allowZero: true,
-          required: true,
-        }),
+          required: requireAll
+        })
       };
 
       const fieldMap = [
         ['invitados', guestsInput, guestsError],
         ['comida', foodInput, foodError],
         ['decoracion', decorInput, decorError],
-        ['lugar', venueInput, venueError],
+        ['lugar', venueInput, venueError]
       ];
 
       let allValid = true;
@@ -191,12 +189,16 @@
         globalError.textContent = '';
       }
 
-      return { allValid, checks };
+      const allFilled = [guestsInput, foodInput, decorInput, venueInput].every(
+        (el) => String(el.value).trim() !== ''
+      );
+
+      return { allValid, allFilled, checks };
     }
 
-    function render() {
+    function render(source = 'programmatic') {
       updatePresetHighlight();
-      const { allValid, checks } = validateAll();
+      const { allValid, allFilled, checks } = validateAll(false);
 
       if (!allValid) {
         if (applyBudgetBtn) applyBudgetBtn.disabled = true;
@@ -204,25 +206,26 @@
       }
 
       state = {
-        invitados: checks.invitados.value,
-        comida: checks.comida.value,
-        decoracion: checks.decoracion.value,
-        lugar: checks.lugar.value,
+        invitados: guestsInput.value === '' ? '' : checks.invitados.value,
+        comida: foodInput.value === '' ? '' : checks.comida.value,
+        decoracion: decorInput.value === '' ? '' : checks.decoracion.value,
+        lugar: venueInput.value === '' ? '' : checks.lugar.value
       };
-      // El experimento persiste exclusivamente mediante la API de Supabase.
 
-      const desglose = calcularDesgloseEvento(
-        state.invitados,
-        state.comida,
-        state.decoracion,
-        state.lugar
-      );
+      const numericValues = [
+        checks.invitados.value,
+        checks.comida.value,
+        checks.decoracion.value,
+        checks.lugar.value
+      ];
+
+      const desglose = calcularDesgloseEvento(...numericValues);
 
       totalOutput.textContent = Utils.formatCurrency(desglose.total);
       perGuestOutput.textContent =
         desglose.invitados > 0
           ? `${Utils.formatCurrency(desglose.costoPorInvitado)} por invitado`
-          : 'Agrega invitados para ver el promedio por persona';
+          : 'Ingresa invitados para ver el promedio por persona';
 
       foodSubtotalOutput.textContent = Utils.formatCurrency(desglose.subtotalComida);
       decorSubtotalOutput.textContent = Utils.formatCurrency(desglose.decoracion);
@@ -241,14 +244,24 @@
       }
 
       if (typeof options.onChange === 'function') {
-        options.onChange(desglose);
+        options.onChange(desglose, {
+          source,
+          isComplete: allFilled && allValid,
+          values: allFilled ? numericValues : null,
+          rawValues: [
+            guestsInput.value === '' ? null : checks.invitados.value,
+            foodInput.value === '' ? null : checks.comida.value,
+            decorInput.value === '' ? null : checks.decoracion.value,
+            venueInput.value === '' ? null : checks.lugar.value
+          ]
+        });
       }
     }
 
     [guestsInput, foodInput, decorInput, venueInput].forEach((input) => {
       input.addEventListener('input', () => {
         if (feedbackEl) feedbackEl.textContent = '';
-        render();
+        render('input');
       });
     });
 
@@ -258,17 +271,17 @@
         if (!btn) return;
         guestsInput.value = btn.dataset.guests;
         if (feedbackEl) feedbackEl.textContent = '';
-        render();
+        render('preset');
       });
     }
 
     if (applyBudgetBtn) {
       applyBudgetBtn.addEventListener('click', () => {
         const desglose = calcularDesgloseEvento(
-          state.invitados,
-          state.comida,
-          state.decoracion,
-          state.lugar
+          Number(state.invitados) || 0,
+          Number(state.comida) || 0,
+          Number(state.decoracion) || 0,
+          Number(state.lugar) || 0
         );
         if (desglose.total > 0 && typeof options.onApplyToBudget === 'function') {
           options.onApplyToBudget(desglose.total);
@@ -281,32 +294,72 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        state = { invitados: 0, comida: 0, decoracion: 0, lugar: 0 };
+        state = startEmpty
+          ? { invitados: '', comida: '', decoracion: '', lugar: '' }
+          : { invitados: 0, comida: 0, decoracion: 0, lugar: 0 };
         clearFieldErrors();
         if (feedbackEl) feedbackEl.textContent = '';
         syncInputs();
-        render();
+        render('reset');
       });
     }
 
     syncInputs();
-    render();
+    render('programmatic');
 
     return {
       loadDemo() {
-        // Caso exacto del PRD: 50 invitados, $200 comida, $3,000 decoración, $2,000 lugar -> $15,000
         state = { invitados: 50, comida: 200, decoracion: 3000, lugar: 2000 };
         clearFieldErrors();
         if (feedbackEl) feedbackEl.textContent = '';
         syncInputs();
-        render();
+        render('programmatic');
       },
       reset() {
-        state = { invitados: 0, comida: 0, decoracion: 0, lugar: 0 };
+        state = startEmpty
+          ? { invitados: '', comida: '', decoracion: '', lugar: '' }
+          : { invitados: 0, comida: 0, decoracion: 0, lugar: 0 };
         clearFieldErrors();
         if (feedbackEl) feedbackEl.textContent = '';
         syncInputs();
-        render();
+        render('programmatic');
+      },
+      setValues(vals) {
+        if (!Array.isArray(vals) || vals.length !== 4) return;
+        state = {
+          invitados: vals[0] === null || vals[0] === undefined ? '' : vals[0],
+          comida: vals[1] === null || vals[1] === undefined ? '' : vals[1],
+          decoracion: vals[2] === null || vals[2] === undefined ? '' : vals[2],
+          lugar: vals[3] === null || vals[3] === undefined ? '' : vals[3]
+        };
+        clearFieldErrors();
+        syncInputs();
+        render('programmatic');
+      },
+      validateRequired() {
+        const { allValid, allFilled, checks } = validateAll(true);
+        if (!allValid || !allFilled) {
+          return { valid: false, values: null };
+        }
+        return {
+          valid: true,
+          values: [
+            checks.invitados.value,
+            checks.comida.value,
+            checks.decoracion.value,
+            checks.lugar.value
+          ]
+        };
+      },
+      getDraftValues() {
+        const { allValid, checks } = validateAll(false);
+        if (!allValid) return null;
+        return [
+          guestsInput.value === '' ? null : checks.invitados.value,
+          foodInput.value === '' ? null : checks.comida.value,
+          decorInput.value === '' ? null : checks.decoracion.value,
+          venueInput.value === '' ? null : checks.lugar.value
+        ];
       },
       getSummary() {
         return calcularDesgloseEvento(
@@ -315,14 +368,14 @@
           Number(state.decoracion) || 0,
           Number(state.lugar) || 0
         );
-      },
+      }
     };
   }
 
   const EventCalculator = {
     calcularEvento,
     calcularDesgloseEvento,
-    init,
+    init
   };
 
   if (typeof module !== 'undefined' && module.exports) {

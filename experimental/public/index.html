@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Evently — Snippet 2: Event Calculator. Calcula el costo estimado de tu evento y guarda tus simulaciones."
+      content="Evently — Event Calculator. Simula costos de eventos y responde cinco actividades prácticas de planeación."
     />
     <title>Event Calculator — Evently</title>
 
@@ -17,21 +17,108 @@
     />
     <link rel="stylesheet" href="/main.css" />
   </head>
-<body><header class="site-header"><div class="container nav-bar"><span class="brand__name">Evently</span><span>Event Calculator · v1.0</span></div></header>
-<main class="container"><section class="page-hero"><span class="eyebrow">Experimento individual · Product Performance</span><h1 class="page-hero__title">Event Calculator</h1><p>Camila Betancourt Rico · A01230776</p></section>
-<p id="status" role="status" aria-live="polite"></p>
-<section id="welcome" class="panel-box"><h2>Antes de comenzar</h2><p>Realiza cinco tareas de planificación sin ayuda de otras personas, IA ni calculadoras externas. Usa únicamente esta calculadora. Reserva unos 15 minutos; dedica aproximadamente dos minutos por tarea a explorar, contrastar y revisar tus resultados. No hay límite obligatorio ni esperas artificiales.</p><p>En cada tarea captura al menos tres escenarios distintos con el botón «Registrar escenario», revisa el desglose y escribe tus respuestas en MXN sin separadores de miles. Puedes enviar una respuesta revisada antes de continuar. No recibirás correcciones hasta finalizar.</p><h3>Aviso de captura de datos</h3><p>Con tu consentimiento se guardarán en Supabase un identificador aleatorio, versión, fechas, valores de cálculo, escenarios, respuestas, intentos, exactitud, tiempos y declaración de asistencia. No pedimos nombre ni correo. Se conservarán también los resultados incorrectos y las sesiones incompletas. Camila analizará estos datos para su actividad académica; el proveedor de alojamiento puede conservar registros técnicos propios.</p><p>Puedes retirarte con «Terminar sesión incompleta». Cerrar la pestaña conserva lo ya recibido; no puede garantizarse el envío de cambios sin conexión. Una cookie de sesión permite retomar en este navegador durante 24 horas. No escribas información personal.</p><label class="field-label" for="access">Código de participación proporcionado por Camila</label><input id="access" class="field-input" type="password" autocomplete="off"><p><label><input id="consent" type="checkbox"> He leído el aviso y acepto voluntariamente la captura para este experimento.</label></p><button id="start" class="btn btn--primary">Aceptar y comenzar</button></section>
-<section id="study" hidden><p id="session" class="session-pill"></p><section class="panel-box"><h2 id="task-title" tabindex="-1"></h2><p id="task-prompt"></p><ol id="task-steps"></ol><p>Explora cada escenario y verifica los cuatro parámetros, el total, el promedio y el desglose. Registra al menos tres configuraciones diferentes antes de responder.</p></section>
+  <body>
+    <header class="site-header" id="site-header">
+      <div class="container nav-bar">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="16" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M18 8.5C18 13.8 14.2 17.6 9 18C14.2 18.4 18 22.2 18 27.5C18 22.2 21.8 18.4 27 18C21.8 17.6 18 13.8 18 8.5Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Evently</span>
+            <span class="brand__slogan">Planifica. Organiza. Celebra.</span>
+          </span>
+        </div>
+        <span class="session-pill">Event Calculator · v1.1</span>
+      </div>
+    </header>
+
+    <main class="container study-shell">
+      <section class="page-hero study-hero">
+        <span class="eyebrow">Validación de producto · Evently</span>
+        <h1 class="page-hero__title">Event Calculator</h1>
+        <p class="page-hero__lead">
+          Calcula costos estimados de eventos en segundos y toma decisiones prácticas de planeación.
+        </p>
+      </section>
+
+      <div class="status-banner" id="status-banner" hidden>
+        <p id="status" role="status" aria-live="polite"></p>
+        <button type="button" id="retry" class="btn btn--outline btn--sm" hidden>Reintentar guardado</button>
+      </div>
+
+      <!-- Pantalla de bienvenida -->
+      <section id="welcome" class="module-card welcome-card" aria-labelledby="welcome-heading">
+        <div class="welcome-card__head">
+          <span class="module-card__tag">Evaluación práctica</span>
+          <h2 class="module-card__title" id="welcome-heading">Antes de comenzar</h2>
+          <p class="module-card__subtitle">
+            Completarás cinco actividades breves usando únicamente esta calculadora (aproximadamente 10 a 15 minutos en total), sin ayuda externa.
+          </p>
+        </div>
+
+        <div class="notice-box">
+          <h3 class="notice-box__title">Aviso breve de captura de datos</h3>
+          <p class="notice-box__text">
+            Al iniciar se creará automáticamente un identificador anónimo de sesión. No pedimos tu nombre ni correo. Guardaremos en Supabase los escenarios que pruebes en la calculadora, tus decisiones finales, intentos y tiempos, incluyendo sesiones incompletas o con errores, únicamente para fines académicos de Evently.
+          </p>
+        </div>
+
+        <label class="consent-check" for="consent">
+          <input id="consent" type="checkbox" />
+          <span>He leído el aviso y acepto participar voluntariamente en esta actividad.</span>
+        </label>
+
+        <div class="welcome-card__actions">
+          <button type="button" id="start" class="btn btn--primary">Comenzar actividad</button>
+        </div>
+      </section>
+
+      <!-- Sesión activa: una actividad a la vez -->
+      <section id="study" hidden>
+        <div class="study-topbar">
+          <div class="study-topbar__meta">
+            <span id="session" class="session-pill"></span>
+            <span id="sync-indicator" class="sync-pill">Sincronizado</span>
+          </div>
+          <span class="field-hint">Tus cambios en la calculadora se registran automáticamente</span>
+        </div>
+
+        <div class="progress-card" aria-label="Progreso de actividades">
+          <div class="progress-card__top">
+            <div>
+              <span class="sub-label" style="margin: 0;">Progreso del recorrido</span>
+              <div class="progress-step-label" id="progress-label">Actividad 1 de 5</div>
+            </div>
+            <div class="progress-card__pct" id="progress-pct">20%</div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <ol class="progress-steps" id="progress-steps"></ol>
+        </div>
+
+        <article class="panel-box task-card" aria-labelledby="task-title">
+          <h2 class="task-card__title" id="task-title" tabindex="-1"></h2>
+          <p class="task-card__prompt" id="task-prompt"></p>
+          <ol class="task-card__steps" id="task-steps"></ol>
+        </article>
+
+        <!-- Módulo Event Calculator (diseño original Evently) -->
         <section class="module-card" id="modulo-calculator" aria-labelledby="calculator-heading">
           <div class="module-card__header">
             <div>
               <span class="module-card__tag">Simulador de inversión</span>
               <h2 class="module-card__title" id="calculator-heading">Cálculo de costos estimados</h2>
               <p class="module-card__subtitle">
-                Ajusta los valores y observa al instante el costo total y el promedio por invitado.
+                Ajusta los valores y observa al instante el costo total, el promedio por invitado y el desglose.
               </p>
             </div>
-            <span class="module-card__owner">Camila Betancourt Rico</span>
+            <span class="module-card__owner">Event Calculator</span>
           </div>
 
           <div class="module-grid">
@@ -161,15 +248,96 @@
                 </div>
 
                 <div class="calculator-actions">
-                  
                   <button type="button" class="btn btn--ghost btn--sm" id="ec-reset-btn">
-                    Reiniciar valores
+                    Limpiar valores
                   </button>
                 </div>
                 <p class="inline-feedback" id="ec-feedback" role="status" aria-live="polite"></p>
               </div>
             </div>
           </div>
-        </section><section class="panel-box"><button id="capture" class="btn btn--outline">Registrar escenario actual</button><ol id="captures"></ol><form id="answers"><div id="answer-fields"></div><button class="btn btn--primary">Guardar respuesta / intento</button></form><p id="saved"></p><button id="next" class="btn btn--outline">Continuar a la siguiente tarea</button></section><p><label><input id="assistance" type="checkbox"> Recibí asistencia durante esta sesión (se registra permanentemente).</label></p><button id="abandon" class="btn btn--ghost">Terminar sesión incompleta</button></section>
-<section id="result" class="panel-box" hidden><h2>Reporte individual</h2><div id="individual"></div><button id="new" class="btn btn--outline">Preparar otra sesión</button></section></main><footer class="site-footer"><div class="container">Evently · Experimento v1.0 · Camila Betancourt Rico · A01230776</div></footer>
-<script defer src="/utils.js"></script><script defer src="/eventCalculator.js"></script><script type="module" src="/study.js"></script></body></html>
+        </section>
+
+        <!-- Respuesta y decisión final con un único botón -->
+        <section class="panel-box decision-card" aria-labelledby="decision-heading">
+          <div class="decision-card__head">
+            <h3 class="decision-card__title" id="decision-heading">Tu decisión y respuesta final</h3>
+            <p class="field-hint">
+              Verifica que la calculadora tenga la configuración solicitada y responde antes de continuar.
+            </p>
+          </div>
+          <form id="decision-form" novalidate>
+            <div id="answer-fields" class="decision-fields"></div>
+            <p class="field-error" id="form-feedback" role="alert"></p>
+            <div class="decision-actions">
+              <button type="submit" id="submit-task" class="btn btn--primary">Guardar y continuar</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="study-footer-actions">
+          <label class="consent-check consent-check--subtle" for="assistance">
+            <input id="assistance" type="checkbox" />
+            <span>Recibí ayuda externa durante esta sesión</span>
+          </label>
+          <button type="button" id="abandon" class="btn btn--ghost btn--sm">
+            Terminar sesión incompleta
+          </button>
+        </div>
+      </section>
+
+      <!-- Pantalla de cierre: resultado individual + comparación anónima -->
+      <section id="result" class="result-stack" hidden>
+        <article class="module-card">
+          <div class="module-card__header">
+            <div>
+              <span class="module-card__tag">Cierre de sesión</span>
+              <h2 class="module-card__title">Tu resultado</h2>
+              <p class="module-card__subtitle">
+                Evaluación de configuración de datos en la calculadora y decisiones tomadas en cada actividad.
+              </p>
+            </div>
+            <button type="button" id="new" class="btn btn--outline btn--sm">Iniciar otra sesión</button>
+          </div>
+          <div id="individual"></div>
+        </article>
+
+        <article class="module-card">
+          <div class="module-card__header">
+            <div>
+              <span class="module-card__tag">Comparativa anónima</span>
+              <h2 class="module-card__title">Comparación con sesiones reales anteriores</h2>
+              <p class="module-card__subtitle">
+                Datos reales agregados de sesiones anteriores en Supabase (excluyendo pruebas técnicas).
+              </p>
+            </div>
+          </div>
+          <div id="anonymous-comparison"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="16" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M18 8.5C18 13.8 14.2 17.6 9 18C14.2 18.4 18 22.2 18 27.5C18 22.2 21.8 18.4 27 18C21.8 17.6 18 13.8 18 8.5Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Evently</span>
+            <span class="brand__slogan">Planifica. Organiza. Celebra.</span>
+          </span>
+        </div>
+        <span class="field-hint">Event Calculator · v1.1 · Camila Betancourt Rico</span>
+      </div>
+    </footer>
+
+    <script defer src="/utils.js"></script>
+    <script defer src="/eventCalculator.js"></script>
+    <script type="module" src="/study.js"></script>
+  </body>
+</html>

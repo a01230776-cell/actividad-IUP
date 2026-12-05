@@ -1,1 +1,65 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reportes · Evently v1.0</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/main.css"></head><body><main class="container"><section class="page-hero"><h1>Reportes del experimento</h1><p>Camila Betancourt Rico · A01230776 · Acceso exclusivo de investigadora</p></section><form id="login" class="panel-box"><label class="field-label" for="token">Token de administración</label><input id="token" type="password" class="field-input" autocomplete="off" required><button class="btn btn--primary">Consultar Supabase</button></form><p id="status" role="status"></p><button id="technical" class="btn btn--outline" hidden>Iniciar prueba técnica (excluida)</button><button id="export" class="btn btn--outline" hidden>Descargar datos reales JSON</button><button id="logout" class="btn btn--ghost" hidden>Cerrar acceso</button><section id="reports"></section></main><script type="module" src="/reports.js"></script></body></html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reportes · Evently v1.1</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="16" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M18 8.5C18 13.8 14.2 17.6 9 18C14.2 18.4 18 22.2 18 27.5C18 22.2 21.8 18.4 27 18C21.8 17.6 18 13.8 18 8.5Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Evently</span>
+            <span class="brand__slogan">Panel administrativo · v1.1</span>
+          </span>
+        </div>
+        <a href="/" class="btn btn--outline btn--sm">Ir al estudio</a>
+      </div>
+    </header>
+
+    <main class="container study-shell">
+      <section class="page-hero study-hero">
+        <span class="eyebrow">Acceso exclusivo de investigadora</span>
+        <h1 class="page-hero__title">Reportes detallados del experimento</h1>
+        <p class="page-hero__lead">
+          Camila Betancourt Rico · A01230776 · Consulta de trazas completas, exportación y pruebas técnicas.
+        </p>
+      </section>
+
+      <form id="login" class="panel-box">
+        <div class="field-group">
+          <label class="field-label" for="token">Token de administración</label>
+          <input id="token" type="password" class="field-input" autocomplete="off" required />
+        </div>
+        <div class="welcome-card__actions" style="margin-top: 1rem;">
+          <button class="btn btn--primary">Consultar Supabase</button>
+        </div>
+      </form>
+
+      <p id="status" role="status" class="field-hint" style="margin-top: 0.75rem;"></p>
+
+      <div class="admin-toolbar">
+        <button id="technical" class="btn btn--outline btn--sm" hidden>Iniciar prueba técnica (excluida)</button>
+        <button id="export" class="btn btn--outline btn--sm" hidden>Descargar datos reales JSON</button>
+        <button id="logout" class="btn btn--ghost btn--sm" hidden>Cerrar acceso</button>
+      </div>
+
+      <section id="reports" class="panel-box" hidden></section>
+    </main>
+
+    <script type="module" src="/reports.js"></script>
+  </body>
+</html>
